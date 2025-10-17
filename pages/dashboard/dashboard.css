@@ -1,0 +1,497 @@
+:root{
+  --bg:#f3f5f7;
+  --card:#ffffff;
+  --muted:#64748b;
+  --accent:#1f6fff;
+  --border:#e6e9ee;
+  --success:#10b981;
+  --warning:#f59e0b;
+  --danger:#ef476f;
+  --text:#0f1724;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+.db-root{min-height:100vh;background:var(--bg);color:var(--text)}
+
+/* top bar */
+.db-topbar{
+  height:56px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 24px;
+  background:linear-gradient(180deg,#fff, #fcfdff);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 1px 0 rgba(16,24,40,0.03);
+}
+
+.brand{display:flex;gap:12px;align-items:center}
+.logo{font-weight:700;color:var(--accent)}
+.section{color:var(--muted);font-size:14px}
+.user{color:var(--muted);font-size:14px}
+
+/* User dropdown (header) */
+.user-area {
+  position: relative;
+  display: inline-block;
+}
+.user-btn {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:transparent;
+  border:1px solid transparent;
+  padding:6px 10px;
+  border-radius:8px;
+  cursor:pointer;
+  color:var(--muted);
+  font-weight:600;
+}
+.user-btn:hover {
+  background: rgba(31,111,255,0.04);
+  color: var(--text);
+  border-color: rgba(16,24,40,0.04);
+}
+.user-name { font-weight:600; color:var(--text) }
+.chev { font-size:12px; color:var(--muted) }
+
+.dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  min-width: 200px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(2,6,23,0.08);
+  border: 1px solid rgba(16,24,40,0.06);
+  overflow: hidden;
+  z-index: 80;
+  padding: 8px 0;
+}
+.dropdown-item {
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+.dropdown-item:hover {
+  background: rgba(31,111,255,0.04);
+  color: var(--accent);
+}
+.dropdown-item.danger { color: #ef4444; font-weight:600 }
+.dropdown-item.danger:hover { background: rgba(239,68,68,0.06); color: #b91c1c }
+
+/* small responsive tweak so header area doesn't overflow */
+@media (max-width: 720px) {
+  .dropdown-menu { right: 8px; left: 8px; min-width: auto; }
+}
+
+/* container */
+.db-container{max-width:980px;margin:26px auto;padding:0 16px}
+
+/* title */
+.page-title{margin:0 0 18px 0;font-size:18px;font-weight:600;color:var(--text)}
+
+/* controls */
+.controls{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.filters{display:flex;gap:10px}
+.select{
+  padding:8px 10px;
+  border:1px solid var(--border);
+  background:#fff;
+  border-radius:8px;
+  font-size:13px;
+  color:var(--text);
+  outline:none;
+}
+
+/* Filters (Data Range / Status) — layout per spec */
+.controls { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:12px; }
+.filters { display:flex; gap:10px; align-items:center; }
+
+/* Target the selects used as filters */
+.filters .select,
+.filters select,
+.perpage-select { /* reuse for per-page look-consistency */
+  width: 152px;                 /* layout width: 152 */
+  height: 42px;                 /* layout height: 42 */
+  padding: 3px 12px;            /* padding: 3 (vertical) + 12 horizontal for text */
+  gap: 10px;                    /* gap between inline elements if present */
+  border-radius: 8px;           /* rounded corners */
+  border: 1px solid var(--gray-300, rgba(209,213,219,1)); /* border color */
+  background: #ffffff;
+  font-size: 14px;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  appearance: none;             /* remove default arrow on modern browsers */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  cursor: pointer;
+}
+
+/* add a subtle custom dropdown caret (SVG) */
+.filters .select::after,
+.filters select::after {
+  content: "";
+}
+
+/* focus state */
+.filters .select:focus,
+.filters select:focus,
+.perpage-select:focus {
+  outline: none;
+  box-shadow: 0 6px 20px rgba(31,111,255,0.08);
+  border-color: color-mix(in srgb, var(--accent, #1f6fff) 60%, #000);
+}
+
+/* small responsive tweak */
+@media (max-width: 760px) {
+  .filters { flex-wrap:wrap; gap:8px; }
+  .filters .select,
+  .filters select,
+  .perpage-select { width: calc(50% - 8px); }
+}
+
+/* card */
+.card{
+  background:var(--card);
+  border-radius:8px;
+  box-shadow:0 10px 20px rgba(16,24,40,0.04);
+  border:1px solid rgba(16,24,40,0.04);
+  padding:18px;
+  overflow:auto;
+}
+
+/* table */
+.ts-table{width:100%;border-collapse:collapse;font-size:13px}
+.ts-table thead th{
+  text-align:left;padding:12px 12px;border-bottom:1px solid var(--border);
+  color:var(--muted);font-weight:600;font-size:12px
+}
+.ts-table tbody td{padding:14px 12px;border-bottom:1px solid #f1f3f5;vertical-align:middle}
+.actions-col{text-align:left}
+
+/* badges */
+
+/* Status badge polish per spec (sizes, paddings, backgrounds) */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1;
+  box-sizing: border-box;
+  border: none;
+  white-space: nowrap;
+  padding: 2px 10px;   /* fallback padding for unspecified text */
+  border-radius: 8px;  /* rounded-md */
+}
+
+/* Completed */
+.badge.completed {
+  width: 95px;
+  height: 22px;
+  background: var(--green-100, rgba(222, 247, 236, 1));
+  color: var(--green-700, #065f46);
+  padding-top: 2px;
+  padding-bottom: 2px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+/* Incomplete (yellow) */
+.badge.incomplete {
+  width: 98px;
+  height: 22px;
+  background: var(--yellow-100, rgba(253, 246, 178, 1));
+  color: var(--yellow-800, #92400e);
+  padding-top: 2px;
+  padding-bottom: 2px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+/* Missing (pink) */
+.badge.missing {
+  width: 71px;
+  height: 22px;
+  background: var(--pink-100, rgba(252, 232, 243, 1));
+  color: var(--pink-700, #be185d);
+  padding-top: 2px;
+  padding-bottom: 2px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+/* small responsive tweak so badges don't overflow on narrow screens */
+@media (max-width: 520px) {
+  .badge,
+  .badge.completed,
+  .badge.incomplete,
+  .badge.missing {
+    width: auto;
+    min-width: 48px;
+    padding: 2px 8px;
+  }
+}
+
+/*delete button design*/
+.task-row {
+  position: relative; /* NEW */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid #eef3f6;
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+
+/* three-dot button */
+.more-btn{
+  background:none;
+  border:none;
+  color:var(--muted);
+  cursor:pointer;
+  font-size:18px;
+  padding:6px;
+  border-radius:6px;
+  margin-left:6px;
+}
+.more-btn:hover{ background: rgba(16,24,40,0.03); color:var(--text); }
+
+/* small dropdown menu anchored to the task row */
+.task-menu{
+  position: absolute;
+  right: 14px;
+  top: calc(100% + 8px);
+  min-width: 120px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(2,6,23,0.08);
+  border: 1px solid rgba(16,24,40,0.06);
+  overflow: hidden;
+  z-index: 120;
+}
+
+/* menu items */
+.task-menu-item{
+  display:block;
+  width:100%;
+  padding: 8px 12px;
+  text-align:left;
+  border:none;
+  background:transparent;
+  cursor:pointer;
+  font-weight:600;
+  color: var(--text);
+}
+.task-menu-item:hover{ background: rgba(31,111,255,0.04); color: var(--accent); }
+
+/* delete style */
+.task-menu-item.danger { color: #ef4444; font-weight:700; }
+.task-menu-item.danger:hover { background: rgba(239,68,68,0.06); color: #b91c1c; }
+
+/* ...existing code below ... */
+
+/* Table header: grey background, bold labels */
+.ts-table thead th {
+  background: var(--page-bg, #f3f5f7); /* header grey */
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 12px;
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+/* Keep header corners rounded to match card */
+.card .ts-table thead th:first-child { border-top-left-radius: 8px; }
+.card .ts-table thead th:last-child  { border-top-right-radius: 8px; }
+
+/* Table body cells: white background for each row cell */
+.ts-table tbody td {
+  background: #ffffff; /* data cells stay white */
+  padding: 14px 12px;
+  vertical-align: middle;
+  border-bottom: 1px solid #f1f3f5;
+  color: var(--text);
+}
+
+/* Optional: stronger separation between header and first data row */
+.ts-table thead th + td,
+.ts-table thead th + th {
+  /* nothing here — kept to preserve collapse behavior */
+}
+
+/* Make sure the table uses separate border model so header rounding shows */
+.card .ts-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* Responsive tweak: ensure no header overflow */
+@media (max-width:760px){
+  .ts-table thead th { font-size: 11px; padding: 10px; }
+  .ts-table tbody td { padding: 10px; }
+}
+
+
+/* Footer layout: left per-page + info, right pagination */
+.table-footer{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-top:16px;
+  padding-top:12px;
+  border-top:1px solid var(--border);
+}
+
+/* left area */
+.footer-left{ display:flex; align-items:center; gap:12px; }
+
+/* per-page select */
+.perpage-select{
+  appearance:none;
+  -webkit-appearance:none;
+  padding:8px 10px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:#fff;
+  font-size:13px;
+  color:var(--text);
+  cursor:pointer;
+}
+
+/* muted text */
+.left-muted{ color:var(--muted); font-size:13px; }
+
+/* pagination controls */
+.pagination{ display:flex; gap:8px; align-items:center; }
+
+/* previous/next buttons */
+.page-btn{
+  padding:8px 12px;
+  border:1px solid var(--border);
+  background:#fff;
+  border-radius:8px;
+  color:var(--muted);
+  cursor:pointer;
+  font-size:13px;
+}
+
+/* numeric pages */
+.page-num{
+  min-width:36px;
+  padding:8px 10px;
+  border-radius:8px;
+  border:1px solid transparent;
+  background:transparent;
+  cursor:pointer;
+  color:var(--muted);
+  font-weight:600;
+}
+
+/* active page */
+.page-num.active{
+  background:var(--accent);
+  color:#fff;
+  border-color:var(--accent);
+}
+
+/* hover states */
+.page-num:hover, .page-btn:hover { transform:translateY(-2px); box-shadow:0 8px 18px rgba(16,24,40,0.06); }
+
+/* responsive: wrap on small screens */
+@media (max-width:760px){
+  .table-footer{ flex-direction:column; align-items:flex-start; gap:8px; }
+  .pagination{ flex-wrap:wrap; }
+}
+
+/* link style action */
+.link-action{
+  background:none;border:none;color:var(--accent);cursor:pointer;font-weight:600;padding:6px 8px;border-radius:6px
+}
+.link-action:hover{text-decoration:underline}
+
+/* footer area of table */
+.table-footer{
+  display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:8px}
+.left-muted{color:var(--muted);font-size:13px}
+
+/* pagination */
+.pagination{display:flex;gap:6px;align-items:center}
+.page-btn{
+  padding:8px 12px;border:1px solid var(--border);background:#fff;border-radius:8px;color:var(--muted);cursor:pointer
+}
+.page-num{padding:8px 10px;border-radius:6px;border:1px solid transparent;background:transparent;cursor:pointer;color:var(--muted)}
+.page-num.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* footer */
+.db-footer{margin:18px 0 36px 0;color:var(--muted);font-size:12px;text-align:center}
+
+/* responsive */
+@media (max-width:760px){
+  .db-container{padding:0 12px}
+  .actions-col{text-align:left}
+  .controls{flex-direction:column;align-items:flex-start;gap:8px}
+}
+
+/* responsive */
+@media (max-width:900px){
+  .progress-bar{width:140px}
+  .day-row{flex-direction:column}
+  .day-label{width:100%;display:flex;gap:8px}
+  .day-tasks{width:100%}
+}
+
+/* Modal overlay & box */
+.modal-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(16,24,40,0.6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:60;
+}
+.modal{
+  width:520px;
+  max-width:94%;
+  background:#fff;
+  border-radius:8px;
+  padding:16px;
+  box-shadow:0 20px 40px rgba(2,6,23,0.5);
+  border:1px solid rgba(16,24,40,0.06);
+}
+.modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.modal-title{font-weight:700;font-size:14px;color:#0f1724}
+.modal-close{background:none;border:none;font-size:18px;color:#94a3b8;cursor:pointer;padding:6px}
+
+/* controls inside modal */
+.modal-body{display:flex;flex-direction:column;gap:10px;padding:6px 2px 12px}
+.ctl-label{font-size:12px;color:#6b7280;margin-bottom:4px}
+.ctl-input{padding:10px;border:1px solid #e6e9ee;border-radius:6px;background:#fff;font-size:13px;outline:none}
+.ctl-textarea{min-height:90px;padding:10px;border:1px solid #e6e9ee;border-radius:6px;background:#fff;font-size:13px;resize:vertical;outline:none}
+
+/* hours control */
+.hours-control{display:flex;align-items:center;gap:8px}
+.hour-btn{width:28px;height:28px;border-radius:6px;border:1px solid #e6e9ee;background:#fff;cursor:pointer}
+.hour-value{min-width:36px;text-align:center;font-weight:700;color:#0f1724}
+
+/* footer buttons */
+.modal-footer{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.btn-primary{background:#1f6fff;color:#fff;padding:10px 14px;border-radius:6px;border:none;cursor:pointer;font-weight:700}
+.btn-cancel{background:#fff;border:1px solid #e6e9ee;padding:10px 14px;border-radius:6px;cursor:pointer;color:#374151}

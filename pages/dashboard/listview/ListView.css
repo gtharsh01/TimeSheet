@@ -1,0 +1,301 @@
+:root{
+  --bg:#0f1724;
+  --page-bg:#f3f5f7;
+  --card:#ffffff;
+  --muted:#64748b;
+  --accent:#1f6fff;
+  --border:#e6e9ee;
+  --orange:#ff7a18;
+  --pill-bg:#eef2ff;
+  --text:#0f1724;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+.db-root{min-height:100vh;background:var(--page-bg);color:var(--text)}
+
+/* top bar */
+.db-topbar{
+  height:56px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 24px;
+  background:linear-gradient(180deg,#fff, #fcfdff);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 1px 0 rgba(16,24,40,0.03);
+}
+
+.brand{display:flex;gap:12px;align-items:center}
+.logo{font-weight:700;color:var(--accent)}
+.section{color:var(--muted);font-size:14px}
+.user{color:var(--muted);font-size:14px}
+
+/* container */
+.db-container{max-width:1100px;margin:18px auto;padding:0 16px}
+
+
+/* Timesheet heading per design spec */
+.timesheet-heading{
+  width:1020px;
+  height:24px;
+  display:block;
+  margin:0 0 8px 0; /* gap: 8 */
+  transform: rotate(0deg); /* angle: 0 deg */
+  opacity:1;
+
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  font-weight:700;
+  font-style:normal; /* "Bold" expressed via font-weight */
+  font-size:24px;
+  line-height:24px; /* leading = 24px */
+  letter-spacing:0;
+  color: var(--text);
+}
+
+/* keep responsive behavior: allow heading to shrink on small screens */
+@media (max-width:1100px){
+  .timesheet-heading{ width:100%; }
+}
+.timesheet-meta{
+  width:246px;             /* layout width */
+  height:21px;             /* layout height */
+  display:block;
+  margin:8px 0 16px 0;     /* spacing below heading */
+  transform: rotate(0deg); /* angle: 0 deg */
+  opacity:1;
+  margin-top: 20px;
+
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  font-weight:400;
+  font-size:14px;
+  /* leading-trim is experimental; kept per request */
+  leading-trim: none;
+  line-height:150%;        /* 150% of 14px = 21px */
+  letter-spacing:0;
+  color: var(--muted);
+}
+
+/* ensure responsive: allow meta to shrink on small screens */
+@media (max-width:1100px){
+  .timesheet-meta{ width:auto; }
+}
+
+/* card */
+
+
+/* --- Visual polish to match screenshot --- */
+
+/* make card stand out more and add larger inner padding */
+.card{
+  padding:28px;
+  border-radius:12px;
+  box-shadow:0 18px 40px rgba(16,24,40,0.08);
+  border:1px solid rgba(16,24,40,0.06);
+  background: #ffffff;
+  background-color: #ffffff;
+}
+
+/* soften list rows area and visually separate from card */
+.list-body{
+  padding-top:18px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.day-row {
+  display: flex;
+  align-items: flex-start; /* align label with top of first task */
+  gap: 18px;
+}
+
+/* left date column — smaller, lighter and vertically aligned */
+.day-label{
+  flex: 0 0 100px;
+  max-width: 100px;
+  padding-top: 6px;
+  text-align: left;
+  color: #0f1724;
+
+  /* requested typography */
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 150%;
+  /* leading-trim is experimental — included per request */
+  leading-trim: none;
+  letter-spacing: 0;
+}
+
+/* tasks column container — light background and subtle inner radius */
+.day-tasks{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  background: linear-gradient(180deg,#fff,#fcfdff);
+  padding:12px;
+  /*border-radius:10px;
+  border:1px solid rgba(16,24,40,0.03);*/
+}
+
+/* task row — raised card style like screenshot */
+.task-row{
+  background:#fff;
+  border:1px solid #eef3f6;
+  padding:10px 14px;
+  border-radius:8px;
+  box-shadow:0 6px 18px rgba(16,24,40,0.04);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  transition:transform .12s, box-shadow .12s;
+}
+.task-row:hover{
+  transform:translateY(-3px);
+  box-shadow:0 14px 30px rgba(16,24,40,0.07);
+}
+
+/* task title stronger */
+.task-title{font-size:13px;color:var(--text);font-weight:600}
+
+/* hours and project pill on right */
+.task-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.task-hours{font-size:12px;color:var(--muted);min-width:48px;text-align:right}
+
+/* project pill — blue outline + subtle fill */
+.project-pill{
+  background: #f0f6ff;
+  color: var(--accent);
+  font-weight:700;
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:12px;
+  border:1px solid rgba(31,111,255,0.12);
+  box-shadow:inset 0 -1px 0 rgba(31,111,255,0.02);
+}
+
+/* hide more button until hover (clean look like screenshot) */
+.more-btn{opacity:0;transform:translateX(6px);transition:opacity .12s,transform .12s}
+.task-row:hover .more-btn{opacity:1;transform:translateX(0)}
+
+/* dashed add row — centered text and wider, lighter dashed border */
+
+/* Add-new-task: default (non-hover) neutral style; hover switches to primary styling */
+.task-add,
+.task-empty {
+  /* width: 1104px; */
+  max-width: 100%;
+  height: 44px;
+  box-sizing: border-box;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  border-radius: 0.5rem; /* rounded-lg */
+  border-width: 1px;
+  border-style: dashed;
+  border-color: var(--gray-300, #D1D5DB); /* non-hover border */
+  color: var(--muted, #64748b);
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  opacity: 1;
+  transition: background .12s, border-color .12s, color .12s, transform .12s;
+}
+
+/* Hover: show primary design (previous look) */
+.task-add:hover,
+.task-empty:hover {
+  background: var(--primary-100, #E1EFFE);
+  border-color: var(--primary-700, #1A56DB);
+  color: var(--primary-700, #1A56DB);
+  transform: translateY(-2px);
+}
+
+/* keep centered inside tasks column */
+.day-tasks > .task-add,
+.day-tasks > .task-empty {
+  margin: 0;
+}
+
+/* responsive: ensure it fits small screens */
+@media (max-width: 1200px) {
+  .task-add,
+  .task-empty {
+    width: calc(100% - 8px);
+  }
+}
+
+
+/* progress bar — bolder orange gradient and rounded */
+.progress-bar{
+  width:260px;
+  height:10px;
+  background:#f3f4f6;
+  border-radius:999px;
+  overflow:hidden;
+  border:1px solid rgba(16,24,40,0.03);
+}
+.progress-fill{
+  height:100%;
+  background:linear-gradient(90deg,var(--orange), #ff5a3c);
+  box-shadow:0 6px 18px rgba(255,120,55,0.12) inset;
+  border-radius:999px;
+}
+
+/* subtle footer spacing */
+.list-footer{padding-top:18px;margin-top:18px;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:13px}
+
+/* responsive tweaks */
+@media (max-width:900px){
+  .day-row{flex-direction:column;gap:10px}
+  .day-label{width:100%;display:block}
+  .day-tasks{width:100%}
+  .progress-bar{width:160px}
+}
+
+/* Modal overlay & box */
+.modal-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(16,24,40,0.6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:60;
+}
+.modal{
+  width:520px;
+  max-width:94%;
+  background:#fff;
+  border-radius:8px;
+  padding:16px;
+  box-shadow:0 20px 40px rgba(2,6,23,0.5);
+  border:1px solid rgba(16,24,40,0.06);
+}
+.modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.modal-title{font-weight:700;font-size:14px;color:#0f1724}
+.modal-close{background:none;border:none;font-size:18px;color:#94a3b8;cursor:pointer;padding:6px}
+
+/* controls inside modal */
+.modal-body{display:flex;flex-direction:column;gap:10px;padding:6px 2px 12px}
+.ctl-label{font-size:12px;color:#6b7280;margin-bottom:4px}
+.ctl-input{padding:10px;border:1px solid #e6e9ee;border-radius:6px;background:#fff;font-size:13px;outline:none}
+.ctl-textarea{min-height:90px;padding:10px;border:1px solid #e6e9ee;border-radius:6px;background:#fff;font-size:13px;resize:vertical;outline:none}
+
+/* hours control */
+.hours-control{display:flex;align-items:center;gap:8px}
+.hour-btn{width:28px;height:28px;border-radius:6px;border:1px solid #e6e9ee;background:#fff;cursor:pointer}
+.hour-value{min-width:36px;text-align:center;font-weight:700;color:#0f1724}
+
+
+/* footer buttons */
+.modal-footer{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.btn-primary{background:#1f6fff;color:#fff;padding:10px 14px;border-radius:6px;border:none;cursor:pointer;font-weight:700}
+.btn-cancel{background:#fff;border:1px solid #e6e9ee;padding:10px 14px;border-radius:6px;cursor:pointer;color:#374151}
